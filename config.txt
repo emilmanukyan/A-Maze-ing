@@ -1,0 +1,18 @@
+# Maze dimensions
+WIDTH=12
+HEIGHT=15
+
+# Entrance coordinates
+ENTRY=0,0
+
+# Exit coordinates
+EXIT=11,13
+
+# Generated maze output
+OUTPUT_FILE=maze.txt
+
+# Generation mode
+PERFECT=True
+
+# Random generation seed
+SEED=43

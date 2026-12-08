@@ -1,0 +1,21 @@
+.PHONY: install run debug clean lint
+
+PYTHON = python3
+CONFIG = config.txt
+
+install:
+	$(PYTHON) -m pip install flake8 mypy
+
+run:
+	$(PYTHON) a_maze_ing.py $(CONFIG)
+
+debug:
+	$(PYTHON) -m pdb a_maze_ing.py $(CONFIG)
+
+clean:
+	find . -type d -name "__pycache__" -prune -exec rm -rf {} +
+	rm -rf .mypy_cache .pytest_cache build dist
+
+lint:
+	flake8
+	mypy . --strict
