@@ -12,7 +12,7 @@ EXIT=11,12
 OUTPUT_FILE=maze.txt
 
 # Generation mode
-PERFECT=True
+PERFECT=False
 
 # Random generation seed
 SEED=43

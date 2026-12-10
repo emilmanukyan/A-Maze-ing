@@ -1,0 +1,28 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+venv/
+env/
+.venv/
+test_env/
+
+# Python packaging and build files
+build/
+dist/
+*.egg-info/
+
+# Testing and type-checking caches
+.pytest_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Operating system files
+.DS_Store
+
+# Output file
+maze.txt
