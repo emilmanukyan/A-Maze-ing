@@ -1,12 +1,12 @@
 # Maze dimensions
-WIDTH=12
+WIDTH=15
 HEIGHT=15
 
 # Entrance coordinates
 ENTRY=0,0
 
 # Exit coordinates
-EXIT=11,13
+EXIT=11,12
 
 # Generated maze output
 OUTPUT_FILE=maze.txt

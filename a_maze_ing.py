@@ -80,8 +80,10 @@ def main() -> int:
             choice = input("Choose an option: ").strip().lower()
 
             if choice == "p":
+                print("\033[2J\033[H", end="\n", flush=True)
                 show_path = not show_path
             elif choice == "r":
+                print("\033[2J\033[H", end="", flush=True)
                 if config.perfect:
                     maze.generate()
                     maze.validate_perfect_maze()
@@ -110,6 +112,7 @@ def main() -> int:
                 print("Generated a new maze.")
 
             elif choice == "c":
+                print("\033[2J\033[H", end="\n", flush=True)
                 wall_color_index = (
                     wall_color_index + 1
                 ) % len(wall_colors)

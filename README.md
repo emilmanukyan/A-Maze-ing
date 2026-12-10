@@ -36,7 +36,7 @@ The project also includes interactive visualization and a reusable Python packag
 Clone the repository:
 
 ```bash
-git clone https://github.com/emilmanukyan/A-Maze-ing.git
+git clone <YOUR_AMAZING_REPOSITORY_URL>
 ```
 
 Navigate to the project directory:

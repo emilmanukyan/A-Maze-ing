@@ -594,6 +594,42 @@ class MazeGenerator:
         """Render the maze as an ASCII representation."""
 
         reset_color = "\033[0m"
+        pattern_color = "\033[36m"
+
+        pattern_cells = self.pattern_cells
+
+        def is_pattern_cell(x: int, y: int) -> bool:
+            return (x, y) in pattern_cells
+
+        def horizontal_color(x: int, y: int) -> str:
+            """Return the color of a horizontal wall segment."""
+            if (
+                is_pattern_cell(x, y - 1)
+                or is_pattern_cell(x, y)
+            ):
+                return pattern_color
+            return wall_color
+
+        def vertical_color(x: int, y: int) -> str:
+            """Return the color of a vertical wall segment."""
+            if (
+                is_pattern_cell(x - 1, y)
+                or is_pattern_cell(x, y)
+            ):
+                return pattern_color
+            return wall_color
+
+        def junction_color(x: int, y: int) -> str:
+            """Return the color of a wall junction."""
+            if (
+                is_pattern_cell(x - 1, y - 1)
+                or is_pattern_cell(x, y - 1)
+                or is_pattern_cell(x - 1, y)
+                or is_pattern_cell(x, y)
+            ):
+                return pattern_color
+            return wall_color
+
         path_cells: set[tuple[int, int]] = set()
         x, y = entry
         path_cells.add(entry)
@@ -620,17 +656,27 @@ class MazeGenerator:
             for x in range(self.width):
                 cell = self.grid[y][x]
 
-                top += f"{wall_color}+{reset_color}"
+                # Top wall junction
+                color = junction_color(x, y)
+                top += f"{color}+{reset_color}"
+
+                # North wall
+                color = horizontal_color(x, y)
+
                 if cell.north:
-                    top += f"{wall_color}---{reset_color}"
+                    top += f"{color}---{reset_color}"
                 else:
                     top += "   "
 
+                # West wall
+                color = vertical_color(x, y)
+
                 if cell.west:
-                    middle += f"{wall_color}|{reset_color}"
+                    middle += f"{color}|{reset_color}"
                 else:
                     middle += " "
 
+                # Cell marker
                 if (x, y) == entry:
                     marker = "E"
                 elif (x, y) == exit_cell:
@@ -642,26 +688,39 @@ class MazeGenerator:
 
                 middle += f" {marker} "
 
-            # top += "+"
-            top += f"{wall_color}+{reset_color}"
-            middle += f"{wall_color}|{reset_color}"
+            # Right-side junction
+            color = junction_color(self.width, y)
+            top += f"{color}+{reset_color}"
+
+            # Right-side vertical wall
+            color = vertical_color(self.width, y)
+            middle += f"{color}|{reset_color}"
 
             lines.append(top)
             lines.append(middle)
 
+        # Bottom border
         bottom = ""
 
         for x in range(self.width):
+            # Bottom junction
+            color = junction_color(x, self.height)
+            bottom += f"{color}+{reset_color}"
+
+            # South wall
+            color = horizontal_color(x, self.height)
+
             cell = self.grid[self.height - 1][x]
-            # bottom += "+"
-            bottom += f"{wall_color}+{reset_color}"
+
             if cell.south:
-                bottom += f"{wall_color}---{reset_color}"
+                bottom += f"{color}---{reset_color}"
             else:
                 bottom += "   "
 
-        bottom += f"{wall_color}+{reset_color}"
-        # bottom += "+"
+        # Bottom-right junction
+        color = junction_color(self.width, self.height)
+        bottom += f"{color}+{reset_color}"
+
         lines.append(bottom)
 
         return "\n".join(lines)
